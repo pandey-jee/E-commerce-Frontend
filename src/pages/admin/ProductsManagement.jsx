@@ -21,11 +21,13 @@ const ProductsManagement = () => {
   const dispatch = useDispatch();
   const { products, loading, totalPages, currentPage, categories } = useSelector(state => ({
     products: state.admin.products,
-    loading: state.admin.loading,
+    loading: state.admin.productsLoading,
     totalPages: state.admin.productsTotalPages,
     currentPage: state.admin.productsCurrentPage,
     categories: state.admin.categories
   }));
+
+
   
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -54,7 +56,7 @@ const ProductsManagement = () => {
 
   useEffect(() => {
     dispatch(fetchProducts({
-      page,
+      page: page - 1, // Convert to 0-based pagination for backend
       search: searchQuery,
       category: selectedCategory,
       status: selectedStatus
@@ -245,7 +247,7 @@ const ProductsManagement = () => {
       
       // Refresh products list
       dispatch(fetchProducts({
-        page,
+        page: page - 1, // Convert to 0-based pagination
         search: searchQuery,
         category: selectedCategory,
         status: selectedStatus
@@ -387,8 +389,8 @@ const ProductsManagement = () => {
                     )}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <Badge variant={getStockBadgeVariant(product.stock, product.minStock)}>
-                      {product.stock} units
+                    <Badge variant={getStockBadgeVariant(product.stock?.quantity || 0, product.stock?.lowStockThreshold || 10)}>
+                      {product.stock?.quantity || 0} units
                     </Badge>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">

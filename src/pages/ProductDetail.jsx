@@ -54,7 +54,8 @@ const ProductDetail = () => {
 
   const handleQuantityChange = (delta) => {
     const newQuantity = quantity + delta;
-    if (newQuantity >= 1 && newQuantity <= (currentProduct?.stock || 999)) {
+    const stockQuantity = currentProduct?.stock?.quantity || currentProduct?.stock || 999;
+    if (newQuantity >= 1 && newQuantity <= stockQuantity) {
       setQuantity(newQuantity);
     }
   };
@@ -101,7 +102,7 @@ const ProductDetail = () => {
     category,
     brand,
     sku,
-    stock,
+    stock: stockData,
     rating,
     reviewCount,
     specifications,
@@ -110,6 +111,10 @@ const ProductDetail = () => {
     warranty,
     inStock
   } = currentProduct;
+
+  // Handle both old and new stock data formats
+  const stock = stockData?.quantity || stockData || 0;
+  const actualInStock = inStock !== undefined ? inStock : stock > 0;
 
   const displayPrice = salePrice || price;
   const hasDiscount = salePrice && salePrice < price;
@@ -172,7 +177,7 @@ const ProductDetail = () => {
               <div className="flex items-center space-x-2 mb-2">
                 <Badge variant="secondary">{brand}</Badge>
                 <Badge variant="info">SKU: {sku}</Badge>
-                {!inStock && <Badge variant="danger">Out of Stock</Badge>}
+                {!actualInStock && <Badge variant="danger">Out of Stock</Badge>}
               </div>
               
               <h1 className="text-3xl font-bold text-gray-900 mb-4">{name}</h1>
@@ -217,8 +222,8 @@ const ProductDetail = () => {
             {/* Stock Info */}
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600">Availability:</span>
-              <Badge variant={inStock ? 'success' : 'danger'}>
-                {inStock ? `${stock} in stock` : 'Out of stock'}
+              <Badge variant={actualInStock ? 'success' : 'danger'}>
+                {actualInStock ? `${stock} in stock` : 'Out of stock'}
               </Badge>
             </div>
 
@@ -252,7 +257,7 @@ const ProductDetail = () => {
               <div className="flex space-x-4">
                 <Button
                   onClick={handleAddToCart}
-                  disabled={!inStock}
+                  disabled={!actualInStock}
                   variant="outline"
                   size="lg"
                   className="flex-1"
@@ -261,7 +266,7 @@ const ProductDetail = () => {
                 </Button>
                 <Button
                   onClick={handleBuyNow}
-                  disabled={!inStock}
+                  disabled={!actualInStock}
                   variant="primary"
                   size="lg"
                   className="flex-1"

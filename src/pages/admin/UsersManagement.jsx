@@ -36,12 +36,16 @@ const UsersManagement = () => {
   ];
 
   useEffect(() => {
-    dispatch(fetchUsers({
-      page,
-      search: searchQuery,
-      role: selectedRole,
-      isActive: selectedStatus
-    }));
+    const params = {
+      page: page - 1, // Convert to 0-based pagination for backend
+    };
+    
+    // Only add parameters if they have meaningful values
+    if (searchQuery) params.search = searchQuery;
+    if (selectedRole) params.role = selectedRole;
+    if (selectedStatus) params.isActive = selectedStatus;
+    
+    dispatch(fetchUsers(params));
   }, [dispatch, page, searchQuery, selectedRole, selectedStatus]);
 
   // Real-time Socket.io event listeners
@@ -49,45 +53,41 @@ const UsersManagement = () => {
     const handleUserRegistered = (data) => {
       toast.success(`New user registered: ${data.user.firstName} ${data.user.lastName}`);
       // Refresh the users list to show the new user
-      dispatch(fetchUsers({
-        page,
-        search: searchQuery,
-        role: selectedRole,
-        isActive: selectedStatus
-      }));
+      const params = { page: page - 1 };
+      if (searchQuery) params.search = searchQuery;
+      if (selectedRole) params.role = selectedRole;
+      if (selectedStatus) params.isActive = selectedStatus;
+      dispatch(fetchUsers(params));
     };
 
     const handleUserUpdated = (data) => {
       toast.info(`User updated: ${data.user.firstName} ${data.user.lastName}`);
       // Refresh the users list to show updated user
-      dispatch(fetchUsers({
-        page,
-        search: searchQuery,
-        role: selectedRole,
-        isActive: selectedStatus
-      }));
+      const params = { page: page - 1 };
+      if (searchQuery) params.search = searchQuery;
+      if (selectedRole) params.role = selectedRole;
+      if (selectedStatus) params.isActive = selectedStatus;
+      dispatch(fetchUsers(params));
     };
 
     const handleUserStatusChanged = (data) => {
       toast.info(`User status changed: ${data.user.firstName} ${data.user.lastName} is now ${data.user.isActive ? 'active' : 'inactive'}`);
       // Refresh the users list to show status change
-      dispatch(fetchUsers({
-        page,
-        search: searchQuery,
-        role: selectedRole,
-        isActive: selectedStatus
-      }));
+      const params = { page: page - 1 };
+      if (searchQuery) params.search = searchQuery;
+      if (selectedRole) params.role = selectedRole;
+      if (selectedStatus) params.isActive = selectedStatus;
+      dispatch(fetchUsers(params));
     };
 
     const handleUserDeleted = (data) => {
       toast.info(`User deleted: ${data.message}`);
       // Refresh the users list to remove deleted user
-      dispatch(fetchUsers({
-        page,
-        search: searchQuery,
-        role: selectedRole,
-        isActive: selectedStatus
-      }));
+      const params = { page: page - 1 };
+      if (searchQuery) params.search = searchQuery;
+      if (selectedRole) params.role = selectedRole;
+      if (selectedStatus) params.isActive = selectedStatus;
+      dispatch(fetchUsers(params));
     };
 
     // Subscribe to socket events

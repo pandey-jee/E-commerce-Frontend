@@ -222,10 +222,10 @@ const SearchResults = ({
                           <div className="flex items-center space-x-4 text-sm text-gray-500">
                             <span>Category: {product.category?.name}</span>
                             <Badge 
-                              variant={product.stock > 0 ? 'success' : 'error'}
+                              variant={(product.stock?.quantity || 0) > 0 ? 'success' : 'error'}
                               size="sm"
                             >
-                              {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
+                              {(product.stock?.quantity || 0) > 0 ? `${product.stock?.quantity || 0} in stock` : 'Out of stock'}
                             </Badge>
                           </div>
                         </div>
@@ -251,7 +251,7 @@ const SearchResults = ({
                             <Button
                               variant="outline"
                               size="sm"
-                              disabled={product.stock === 0}
+                              disabled={(product.stock?.quantity || 0) === 0}
                             >
                               Add to Cart
                             </Button>

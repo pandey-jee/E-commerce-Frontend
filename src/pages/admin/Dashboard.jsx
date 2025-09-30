@@ -240,8 +240,8 @@ const Dashboard = () => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium text-red-600">{product.stock} left</p>
-                  <p className="text-xs text-gray-500">Min: {product.minStock}</p>
+                  <p className="text-sm font-medium text-red-600">{product.stock?.quantity || 0} left</p>
+                  <p className="text-xs text-gray-500">Min: {product.stock?.lowStockThreshold || 10}</p>
                 </div>
               </div>
               ))
