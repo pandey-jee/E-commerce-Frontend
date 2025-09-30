@@ -529,10 +529,10 @@ const adminSlice = createSlice({
       })
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.productsLoading = false;
-        state.products = action.payload.products;
-        state.totalProducts = action.payload.totalProducts;
-        state.productsCurrentPage = action.payload.currentPage;
-        state.productsTotalPages = action.payload.totalPages;
+        state.products = action.payload.products || [];
+        state.totalProducts = action.payload.pagination?.totalItems || 0;
+        state.productsCurrentPage = action.payload.pagination?.currentPage || 0;
+        state.productsTotalPages = action.payload.pagination?.totalPages || 0;
         state.error = null;
       })
       .addCase(fetchProducts.rejected, (state, action) => {

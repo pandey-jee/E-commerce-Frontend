@@ -191,7 +191,8 @@ const Dashboard = () => {
             </Button>
           </div>
           <div className="space-y-4">
-            {stats?.recentOrders?.map((order) => (
+            {Array.isArray(stats?.recentOrders) && stats.recentOrders.length > 0 ? (
+              stats.recentOrders.map((order) => (
               <div key={order._id} className="flex items-center justify-between py-2 border-b border-gray-200 last:border-b-0">
                 <div>
                   <p className="text-sm font-medium text-gray-900">#{order.orderNumber}</p>
@@ -208,7 +209,8 @@ const Dashboard = () => {
                   </p>
                 </div>
               </div>
-            )) || (
+              ))
+            ) : (
               <p className="text-gray-500 text-center py-4">No recent orders</p>
             )}
           </div>
@@ -223,8 +225,9 @@ const Dashboard = () => {
             </Button>
           </div>
           <div className="space-y-4">
-            {stats?.lowStockProducts?.map((product) => (
-              <div key={product._id} className="flex items-center justify-between py-2 border-b border-gray-200 last:border-b-0">
+            {Array.isArray(stats?.lowStockProducts) && stats.lowStockProducts.length > 0 ? (
+              stats.lowStockProducts.map((product) => (
+                <div key={product._id} className="flex items-center justify-between py-2 border-b border-gray-200 last:border-b-0">
                 <div className="flex items-center space-x-3">
                   <img
                     src={product.images?.[0] || '/api/placeholder/40/40'}
@@ -241,7 +244,8 @@ const Dashboard = () => {
                   <p className="text-xs text-gray-500">Min: {product.minStock}</p>
                 </div>
               </div>
-            )) || (
+              ))
+            ) : (
               <p className="text-gray-500 text-center py-4">All products in stock</p>
             )}
           </div>

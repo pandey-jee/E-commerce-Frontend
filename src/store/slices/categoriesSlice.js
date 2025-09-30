@@ -81,6 +81,12 @@ const initialState = {
 
 // Helper function to build category hierarchy
 const buildHierarchy = (categories) => {
+  // Safety check: ensure categories is an array
+  if (!Array.isArray(categories)) {
+    console.warn('buildHierarchy: categories is not an array:', categories);
+    return [];
+  }
+
   const categoryMap = {};
   const hierarchy = [];
 
@@ -144,8 +150,8 @@ const categoriesSlice = createSlice({
       })
       .addCase(fetchCategories.fulfilled, (state, action) => {
         state.loading = false;
-        state.items = action.payload;
-        state.hierarchy = buildHierarchy(action.payload);
+        state.items = action.payload.categories || [];
+        state.hierarchy = buildHierarchy(action.payload.categories || []);
         state.error = null;
       })
       .addCase(fetchCategories.rejected, (state, action) => {
